@@ -1,73 +1,113 @@
-# 🎓 Student Management System
+# ⚙️ Student Management API
 
-A full-stack Student Management System built using **Angular, Spring Boot, and PostgreSQL**. This application allows users to manage student records through a web interface with REST API integration and permanent database storage.
+A RESTful backend application developed using **Java, Spring Boot, Spring Data JPA, Hibernate, and PostgreSQL**. This application provides REST APIs to perform CRUD operations on student records with validation, error handling, and permanent database storage.
 
-## 🚀 Project Overview
+## ✨ Features
 
-The application supports complete CRUD operations:
-
-- ➕ Add new students
-- 📋 View all students
-- 🔍 Search students by name, email, or course
-- ✏️ Update student information
-- 🗑️ Delete student records
-- 📊 Dashboard showing total students, total courses, and average age
-- ✅ Form validation and error handling
-- 💾 Persistent storage using PostgreSQL
+- ➕ **Create Student:** Add new student records.
+- 📋 **Get All Students:** Retrieve all student records.
+- 🔍 **Get Student by ID:** Retrieve a specific student using their ID.
+- ✏️ **Update Student:** Modify existing student details.
+- 🗑️ **Delete Student:** Remove student records.
+- ✅ **Input Validation:** Validates required fields, email format, and age (1–100).
+- ⚠️ **Exception Handling:** Handles invalid requests and missing student IDs.
+- 💾 **Database Integration:** Stores student records permanently in PostgreSQL.
+- 🔗 **REST API:** Provides HTTP endpoints for Angular frontend integration.
+- 🌐 **CORS Configuration:** Allows requests from the Angular development server.
 
 ## 🛠️ Technologies Used
 
-### Frontend
-- Angular
-- TypeScript
-- HTML
-- CSS
-- Angular HttpClient
-
-### Backend
+### ☕ Backend
 - Java
 - Spring Boot
+- Spring Web MVC
 - Spring Data JPA
 - Hibernate
-- Maven
-- REST APIs
 - Jakarta Validation
+- Maven
 
-### Database
+### 🗄️ Database
 - PostgreSQL
-
-### Tools
-- Visual Studio Code
-- IntelliJ IDEA / Eclipse
-- Postman
 - pgAdmin
+
+### 🔧 Development and Testing Tools
+- Visual Studio Code
+- Postman
 - Git and GitHub
 
 ## 🏗️ Application Architecture
 
 ```text
-        Angular Frontend
-          (Port 4200)
-                |
-                | HTTP / JSON
-                v
-       Spring Boot REST API
-          (Port 8080)
-                |
-                v
-         Student Controller
-                |
-                v
-          Student Service
-                |
-                v
-        Student Repository
-          (Spring Data JPA)
-                |
-                v
-          PostgreSQL
-          (Port 5432)
+Angular Frontend
+      |
+      | HTTP / JSON
+      v
+Spring Boot REST Controller
+      |
+      v
+Student Service
+      |
+      v
+Student Repository
+      |
+      | Spring Data JPA
+      v
+PostgreSQL Database
 ```
+
+## 📂 Project Structure
+
+```text
+student-management-api/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── student_management_api/
+│   │   │       ├── controller/
+│   │   │       │   └── StudentController.java
+│   │   │       ├── entity/
+│   │   │       │   └── Student.java
+│   │   │       ├── exception/
+│   │   │       │   └── GlobalExceptionHandler.java
+│   │   │       ├── repository/
+│   │   │       │   └── StudentRepository.java
+│   │   │       ├── service/
+│   │   │       │   └── StudentService.java
+│   │   │       └── StudentManagementApiApplication.java
+│   │   │
+│   │   └── resources/
+│   │       └── application.properties
+│   │
+│   └── test/
+│
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── README.md
+```
+
+## 🔗 REST API Endpoints
+
+Base URL:
+
+`http://localhost:8080/api/students`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/students` | Create a student |
+| GET | `/api/students` | Get all students |
+| GET | `/api/students/{id}` | Get student by ID |
+| PUT | `/api/students/{id}` | Update student |
+| DELETE | `/api/students/{id}` | Delete student |
+
+### 📌 HTTP Status Codes
+
+- `200 OK` – Request successful.
+- `201 Created` – Student created successfully.
+- `204 No Content` – Student deleted successfully.
+- `400 Bad Request` – Validation error.
+- `404 Not Found` – Student record not found.
 
 ## 🗄️ Database Configuration
 
@@ -83,129 +123,101 @@ Table name: `student`
 | course | VARCHAR(100) | NOT NULL |
 | age | INTEGER | NOT NULL |
 
-Hibernate automatically creates or updates the table using the JPA entity configuration.
-
-## 🔗 REST API Endpoints
-
-Base URL: `http://localhost:8080/api/students`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/students` | Add a student |
-| GET | `/api/students` | Get all students |
-| GET | `/api/students/{id}` | Get student by ID |
-| PUT | `/api/students/{id}` | Update a student |
-| DELETE | `/api/students/{id}` | Delete a student |
-
-### HTTP Status Codes
-
-- `200 OK` – Successful GET or PUT request
-- `201 Created` – Student created successfully
-- `204 No Content` – Student deleted successfully
-- `400 Bad Request` – Validation error
-- `404 Not Found` – Student ID does not exist
-
-## ⚙️ How to Run the Project
-
-### 1️⃣ Prerequisites
-
-Install the following:
-
-- Java JDK
-- Maven (or use the included Maven Wrapper)
-- PostgreSQL
-- Node.js and npm
-- Angular CLI
-
-### 2️⃣ Start PostgreSQL
-
-Create a database named:
+Create the database in PostgreSQL:
 
 ```sql
 CREATE DATABASE student_management;
 ```
 
-### 3️⃣ Run the Spring Boot Backend
+### ⚙️ Application Configuration
 
-Clone the backend repository:
+Update `src/main/resources/application.properties` with your local PostgreSQL configuration.
+
+The database password is supplied through an environment variable:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/student_management
+spring.datasource.username=postgres
+spring.datasource.password=${DB_PASSWORD}
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+server.port=8080
+```
+
+Do not commit your actual database password to GitHub.
+
+## 🚀 Getting Started
+
+### 📌 Prerequisites
+
+Install the following:
+
+- Java JDK
+- PostgreSQL
+- Git
+
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/nikhilsingh-21/student-management-api.git
 ```
 
-Navigate into the backend project folder:
+### 2️⃣ Navigate to the Project
 
 ```bash
 cd student-management-api
 ```
 
-Configure the PostgreSQL password as an environment variable in PowerShell:
+### 3️⃣ Configure PostgreSQL Password
+
+In PowerShell, set the database password securely for the current terminal session:
 
 ```powershell
 $secure = Read-Host "Enter PostgreSQL password" -AsSecureString
 $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
 ```
 
-Start the backend:
+### 4️⃣ Run the Spring Boot Application
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-Backend URL:
+The backend will start at:
 
 `http://localhost:8080`
 
-### 4️⃣ Run the Angular Frontend
+### 5️⃣ Test the API
 
-Clone the frontend repository:
+Use Postman or the Angular frontend to test the REST API endpoints.
 
-```bash
-git clone https://github.com/nikhilsingh-21/student-management-ui.git
-```
+For example, retrieve all students:
 
-Navigate into the frontend project folder:
-
-```bash
-cd student-management-ui
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start Angular:
-
-```bash
-ng serve
-```
-
-Open the application:
-
-`http://localhost:4200`
-
-**Note:** Keep PostgreSQL and the Spring Boot backend running while using the Angular application.
+`GET http://localhost:8080/api/students`
 
 ## 🧪 Testing
 
-The application was tested for:
+The backend was tested for:
 
-- ✅ Creating student records
-- ✅ Retrieving all students
-- ✅ Retrieving students by ID
-- ✅ Updating student records
-- ✅ Deleting student records
-- ✅ Email and age validation
-- ✅ Handling missing student IDs
-- ✅ PostgreSQL persistence after backend restart
-- ✅ Angular and Spring Boot API integration
+- ✅ Creating student records using POST.
+- ✅ Retrieving all students using GET.
+- ✅ Retrieving a student by ID.
+- ✅ Updating student details using PUT.
+- ✅ Deleting student records using DELETE.
+- ✅ Invalid email validation.
+- ✅ Age validation.
+- ✅ Required field validation.
+- ✅ Handling non-existing student IDs with 404.
+- ✅ PostgreSQL data persistence after backend restart.
+- ✅ Integration with Angular frontend.
 
-## 📂 GitHub Repositories
+## 🔗 Related Repository
 
-- 🎨 **Frontend:** https://github.com/nikhilsingh-21/student-management-ui
-- ⚙️ **Backend:** https://github.com/nikhilsingh-21/student-management-api
+🎨 **Angular Frontend:** [student-management-ui](https://github.com/nikhilsingh-21/student-management-ui)
 
  
-⭐ If you find this project useful, feel free to explore the repositories!
+
+⭐ Thanks for visiting this project!
